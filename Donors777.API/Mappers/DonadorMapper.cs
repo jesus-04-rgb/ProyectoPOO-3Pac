@@ -41,6 +41,7 @@ namespace Donors777.API.Mappers
         }
 
         // Pasa los cambios del DTO a una entidad que ya existe
+        // Pasa los cambios del DTO a una entidad que ya existe
         public static DonadorEntity EditDtoToEntity(UpdateDonadorDto dto, DonadorEntity entity)
         {
             entity.Nombre = dto.Nombre;
