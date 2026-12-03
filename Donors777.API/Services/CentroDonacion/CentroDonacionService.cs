@@ -1,0 +1,168 @@
+using Donors777.API.Constants;
+using Donors777.API.Database;
+using Donors777.API.Dtos.CentrosDonacion;
+using Donors777.API.Dtos.Common;
+using Donors777.API.Entities;
+using Donors777.API.Mappers;
+using Microsoft.EntityFrameworkCore;
+
+namespace Donors777.API.Services.CentrosDonacion
+{
+    public class CentroDonacionService : ICentroDonacionService
+    {
+        private readonly BloodDonationDbContext _context;
+        private readonly int PAGE_SIZE;
+        private readonly int PAGE_SIZE_LIMIT;
+
+        public CentroDonacionService(BloodDonationDbContext context, IConfiguration configuration)
+        {
+            _context = context;
+            PAGE_SIZE = configuration.GetValue<int>("PageSize");
+            PAGE_SIZE_LIMIT = configuration.GetValue<int>("PageSizeLimit");
+        }
+
+
+        public async Task<ResponseDto<PageDto<ResponseCentroDonacionDto>>> GetPageAsync(
+            string searchTerm = "", int page = 1, int pageSize = 10)
+        {
+            page = Math.Abs(page);
+            pageSize = Math.Abs(pageSize);
+
+            pageSize = pageSize <= 0 ? PAGE_SIZE : pageSize;
+            pageSize = pageSize > PAGE_SIZE_LIMIT ? PAGE_SIZE_LIMIT : pageSize;
+
+            int startIndex = (page - 1) * pageSize;
+
+            IQueryable<CentroDonacionEntity> centroQuery = _context.CentrosDonacion;
+
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                centroQuery = centroQuery
+                    .Where(c => (c.Nombre + " " + c.Ciudad + " " + c.Direccion)
+                    .Contains(searchTerm));
+            }
+
+            int totalItems = await centroQuery.CountAsync();
+
+            var centrosEntity = await centroQuery
+                .OrderBy(c => c.Nombre)
+                .Skip(startIndex)
+                .Take(pageSize)
+                .ToListAsync();
+
+            return new ResponseDto<PageDto<ResponseCentroDonacionDto>>
+            {
+                StatusCode = HttpStatusCode.OK,
+                Status = true,
+                Message = ResponseMessageConstant.RECORDS_FOUND,
+                Data = new PageDto<ResponseCentroDonacionDto>
+                {
+                    CurrentPage = page == 0 ? 1 : page,
+                    PageSize = pageSize,
+                    TotalItems = totalItems,
+                    TotalPages = (int)Math.Ceiling((double)totalItems / pageSize),
+                    HasNextPage = page < (int)Math.Ceiling((double)totalItems / pageSize),
+                    HasPreviousPage = page > 1,
+                    Items = CentroDonacionMappers.ListEntityToListDto(centrosEntity)
+                }
+            };
+        }
+
+
+        public async Task<ResponseDto<ResponseCentroDonacionDto>> GetOneByIdAsync(int id)
+        {
+            var entity = await _context.CentrosDonacion.FirstOrDefaultAsync(c => c.Id == id);
+
+            if (entity is null)
+            {
+                return new ResponseDto<ResponseCentroDonacionDto>
+                {
+                    StatusCode = HttpStatusCode.NOT_FOUND,
+                    Status = false,
+                    Message = ResponseMessageConstant.NOT_FOUND
+                };
+            }
+
+            return new ResponseDto<ResponseCentroDonacionDto>
+            {
+                StatusCode = HttpStatusCode.OK,
+                Status = true,
+                Message = ResponseMessageConstant.FOUND,
+                Data = CentroDonacionMappers.EntityToOneDto(entity)
+            };
+        }
+
+
+        public async Task<ResponseDto<ResponseCentroDonacionDto>> CreateAsync(CreateCentroDonacionDto dto)
+        {
+            var entity = CentroDonacionMappers.CreateDtoToEntity(dto);
+
+            _context.CentrosDonacion.Add(entity);
+            await _context.SaveChangesAsync();
+
+            return new ResponseDto<ResponseCentroDonacionDto>
+            {
+                StatusCode = HttpStatusCode.CREATED,
+                Status = true,
+                Message = ResponseMessageConstant.CREATED,
+                Data = CentroDonacionMappers.EntityToOneDto(entity)
+            };
+        }
+
+
+        public async Task<ResponseDto<ResponseCentroDonacionDto>> EditAsync(int id, UpdateCentroDonacionDto dto)
+        {
+            var entity = await _context.CentrosDonacion.FirstOrDefaultAsync(c => c.Id == id);
+
+            if (entity is null)
+            {
+                return new ResponseDto<ResponseCentroDonacionDto>
+                {
+                    StatusCode = HttpStatusCode.NOT_FOUND,
+                    Status = false,
+                    Message = ResponseMessageConstant.NOT_FOUND
+                };
+            }
+
+            var entityToUpdate = CentroDonacionMappers.EditDtoToEntity(dto, entity);
+
+            _context.CentrosDonacion.Update(entityToUpdate);
+            await _context.SaveChangesAsync();
+
+            return new ResponseDto<ResponseCentroDonacionDto>
+            {
+                StatusCode = HttpStatusCode.OK,
+                Status = true,
+                Message = ResponseMessageConstant.UPDATED,
+                Data = CentroDonacionMappers.EntityToOneDto(entityToUpdate)
+            };
+        }
+
+
+        public async Task<ResponseDto<ResponseCentroDonacionDto>> DeleteAsync(int id)
+        {
+            var entity = await _context.CentrosDonacion.FirstOrDefaultAsync(c => c.Id == id);
+
+            if (entity is null)
+            {
+                return new ResponseDto<ResponseCentroDonacionDto>
+                {
+                    StatusCode = HttpStatusCode.NOT_FOUND,
+                    Status = false,
+                    Message = ResponseMessageConstant.NOT_FOUND
+                };
+            }
+
+            _context.CentrosDonacion.Remove(entity);
+            await _context.SaveChangesAsync();
+
+            return new ResponseDto<ResponseCentroDonacionDto>
+            {
+                StatusCode = HttpStatusCode.OK,
+                Status = true,
+                Message = ResponseMessageConstant.DELETED,
+                Data = CentroDonacionMappers.EntityToOneDto(entity)
+            };
+        }
+    }
+}
