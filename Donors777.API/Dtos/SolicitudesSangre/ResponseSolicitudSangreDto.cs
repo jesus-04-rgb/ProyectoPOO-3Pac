@@ -12,7 +12,7 @@ namespace Donors777.API.Dtos.SolicitudesSangre
         public string? City { get; set; }
         public bool Status { get; set; }
         public int? DonadorId { get; set; }
-        public string? DonadorNombre { get; set; }   // null si aún no tiene donador
-        public DateTime FechaCreación { get; set; }
+        public string? DonadorNombre { get; set; }   // null si aun no tiene donador
+        public DateTime FechaCreacion { get; set; }
     }
 }
