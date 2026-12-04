@@ -107,7 +107,7 @@ namespace Donors777.API.Services.SolicitudesSangre
         }
 
         // Obtener una solicitud junto con los donantes disponibles
-        public async Task<ResponseDto<CreateSolicitudResponseDto>> GetByIdAsync(int id)
+        public async Task<ResponseDto<CreateSolicitudResponseDto>> GetByIdAsync(Guid id)
         {
             var solicitud = await _context.SolicitudesSangre
                 .AsNoTracking()
@@ -167,7 +167,7 @@ namespace Donors777.API.Services.SolicitudesSangre
         }
 
         // Editar una solicitud existente
-        public async Task<ResponseDto<ResponseSolicitudSangreDto>> UpdateAsync(int id, UpdateSolicitudSangreDto dto)
+        public async Task<ResponseDto<ResponseSolicitudSangreDto>> UpdateAsync(Guid id, UpdateSolicitudSangreDto dto)
         {
             var solicitud = await _context.SolicitudesSangre
                 .Include(s => s.Donador)
@@ -196,7 +196,7 @@ namespace Donors777.API.Services.SolicitudesSangre
         }
 
         // Eliminar una solicitud (si tenía donador, se libera)
-        public async Task<ResponseDto<bool>> DeleteAsync(int id)
+        public async Task<ResponseDto<bool>> DeleteAsync(Guid id)
         {
             var solicitud = await _context.SolicitudesSangre.FindAsync(id);
 
@@ -237,7 +237,7 @@ namespace Donors777.API.Services.SolicitudesSangre
         }
 
         // Donantes disponibles con el mismo tipo de sangre de la solicitud
-        public async Task<ResponseDto<List<ResponseDonadorDto>>> GetDonantesDisponiblesAsync(int solicitudId)
+        public async Task<ResponseDto<List<ResponseDonadorDto>>> GetDonantesDisponiblesAsync(Guid solicitudId)
         {
             var solicitud = await _context.SolicitudesSangre
                 .AsNoTracking()
@@ -279,7 +279,7 @@ namespace Donors777.API.Services.SolicitudesSangre
         }
 
         // Asignar un donador a una solicitud
-        public async Task<ResponseDto<ResponseSolicitudSangreDto>> AsignarDonadorAsync(int solicitudId, int donadorId)
+        public async Task<ResponseDto<ResponseSolicitudSangreDto>> AsignarDonadorAsync(Guid solicitudId, Guid donadorId)
         {
             var solicitud = await _context.SolicitudesSangre
                 .FirstOrDefaultAsync(s => s.Id == solicitudId);

@@ -24,19 +24,21 @@ namespace Donors777.API.Controllers
 
             return StatusCode(response.StatusCode, new ResponseDto<PageDto<ResponseCentroDonacionDto>>
             {
+                StatusCode = response.StatusCode,
                 Status = response.Status,
                 Message = response.Message,
                 Data = response.Data
             });
         }
 
-        [HttpGet("{id}")]
-        public async Task<ActionResult<ResponseDto<ResponseCentroDonacionDto>>> GetOne(int id)
+        [HttpGet("{id:guid}")]
+        public async Task<ActionResult<ResponseDto<ResponseCentroDonacionDto>>> GetOne(Guid id)
         {
             var response = await _centroService.GetOneByIdAsync(id);
 
             return StatusCode(response.StatusCode, new ResponseDto<ResponseCentroDonacionDto>
             {
+                StatusCode = response.StatusCode,
                 Status = response.Status,
                 Message = response.Message,
                 Data = response.Data
@@ -50,32 +52,35 @@ namespace Donors777.API.Controllers
 
             return StatusCode(response.StatusCode, new ResponseDto<ResponseCentroDonacionDto>
             {
+                StatusCode = response.StatusCode,
                 Status = response.Status,
                 Message = response.Message,
                 Data = response.Data
             });
         }
 
-        [HttpPut("{id}")]
-        public async Task<ActionResult<ResponseDto<ResponseCentroDonacionDto>>> Put(int id, [FromBody] UpdateCentroDonacionDto dto)
+        [HttpPut("{id:guid}")]
+        public async Task<ActionResult<ResponseDto<ResponseCentroDonacionDto>>> Put(Guid id, [FromBody] UpdateCentroDonacionDto dto)
         {
             var response = await _centroService.EditAsync(id, dto);
 
             return StatusCode(response.StatusCode, new ResponseDto<ResponseCentroDonacionDto>
             {
+                StatusCode = response.StatusCode,
                 Status = response.Status,
                 Message = response.Message,
                 Data = response.Data
             });
         }
 
-        [HttpDelete("{id}")]
-        public async Task<ActionResult<ResponseDto<ResponseCentroDonacionDto>>> Delete(int id)
+        [HttpDelete("{id:guid}")]
+        public async Task<ActionResult<ResponseDto<ResponseCentroDonacionDto>>> Delete(Guid id)
         {
             var response = await _centroService.DeleteAsync(id);
 
             return StatusCode(response.StatusCode, new ResponseDto<ResponseCentroDonacionDto>
             {
+                StatusCode = response.StatusCode,
                 Status = response.Status,
                 Message = response.Message,
                 Data = response.Data

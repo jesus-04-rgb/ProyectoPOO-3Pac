@@ -69,7 +69,7 @@ namespace Donors777.API.Services.Donadores
         }
 
         // Busca un donador por su Id
-        public async Task<ResponseDto<ResponseDonadorDto>> GetOneByIdAsync(int id)
+        public async Task<ResponseDto<ResponseDonadorDto>> GetOneByIdAsync(Guid id)
         {
             var entity = await _context.Donadores.FirstOrDefaultAsync(d => d.Id == id);
 
@@ -95,6 +95,30 @@ namespace Donors777.API.Services.Donadores
         // Registra un nuevo donador
         public async Task<ResponseDto<ResponseDonadorDto>> CreateAsync(CreateDonadorDto dto)
         {
+            // La edad debe estar entre 18 y 65 años
+            if (!EdadValida(dto.FechaNacimiento))
+            {
+                return new ResponseDto<ResponseDonadorDto>
+                {
+                    StatusCode = HttpStatusCode.BAD_REQUEST,
+                    Status = false,
+                    Message = ResponseMessageConstant.DONADOR_INVALID_AGE
+                };
+            }
+
+            // No se puede repetir el DNI
+            bool dniExiste = await _context.Donadores.AnyAsync(d => d.DNI == dto.DNI);
+
+            if (dniExiste)
+            {
+                return new ResponseDto<ResponseDonadorDto>
+                {
+                    StatusCode = HttpStatusCode.CONFLICT,
+                    Status = false,
+                    Message = ResponseMessageConstant.DONADOR_ALREADY_EXISTS
+                };
+            }
+
             var entity = DonadorMapper.CreateDtoToEntity(dto);
 
             _context.Donadores.Add(entity);
@@ -110,7 +134,7 @@ namespace Donors777.API.Services.Donadores
         }
 
         // Edita un donador existente
-        public async Task<ResponseDto<ResponseDonadorDto>> EditAsync(int id, UpdateDonadorDto dto)
+        public async Task<ResponseDto<ResponseDonadorDto>> EditAsync(Guid id, UpdateDonadorDto dto)
         {
             var entity = await _context.Donadores.FirstOrDefaultAsync(d => d.Id == id);
 
@@ -124,7 +148,32 @@ namespace Donors777.API.Services.Donadores
                 };
             }
 
+            // La edad debe estar entre 18 y 65 años
+            if (!EdadValida(dto.FechaNacimiento))
+            {
+                return new ResponseDto<ResponseDonadorDto>
+                {
+                    StatusCode = HttpStatusCode.BAD_REQUEST,
+                    Status = false,
+                    Message = ResponseMessageConstant.DONADOR_INVALID_AGE
+                };
+            }
+
+            // No se puede usar un DNI que ya tenga otro donador
+            bool dniExiste = await _context.Donadores.AnyAsync(d => d.DNI == dto.DNI && d.Id != id);
+
+            if (dniExiste)
+            {
+                return new ResponseDto<ResponseDonadorDto>
+                {
+                    StatusCode = HttpStatusCode.CONFLICT,
+                    Status = false,
+                    Message = ResponseMessageConstant.DONADOR_ALREADY_EXISTS
+                };
+            }
+
             var entityToUpdate = DonadorMapper.EditDtoToEntity(dto, entity);
+            entityToUpdate.FechaActualizacion = DateTime.UtcNow;
 
             _context.Donadores.Update(entityToUpdate);
             await _context.SaveChangesAsync();
@@ -139,7 +188,7 @@ namespace Donors777.API.Services.Donadores
         }
 
         // Elimina un donador por su Id
-        public async Task<ResponseDto<ResponseDonadorDto>> DeleteAsync(int id)
+        public async Task<ResponseDto<ResponseDonadorDto>> DeleteAsync(Guid id)
         {
             var entity = await _context.Donadores.FirstOrDefaultAsync(d => d.Id == id);
 
@@ -153,6 +202,19 @@ namespace Donors777.API.Services.Donadores
                 };
             }
 
+            // No se puede eliminar un donador que tiene solicitudes asignadas
+            bool tieneSolicitudes = await _context.SolicitudesSangre.AnyAsync(s => s.DonadorId == id);
+
+            if (tieneSolicitudes)
+            {
+                return new ResponseDto<ResponseDonadorDto>
+                {
+                    StatusCode = HttpStatusCode.CONFLICT,
+                    Status = false,
+                    Message = ResponseMessageConstant.DONADOR_HAS_SOLICITUDES
+                };
+            }
+
             _context.Donadores.Remove(entity);
             await _context.SaveChangesAsync();
 
@@ -163,6 +225,26 @@ namespace Donors777.API.Services.Donadores
                 Message = ResponseMessageConstant.DELETED,
                 Data = DonadorMapper.EntityToOneDto(entity)
             };
+        }
+    
+        // Revisa que la fecha no sea futura y que la edad este entre 18 y 65 años
+        private static bool EdadValida(DateTime fechaNacimiento)
+        {
+            var hoy = DateTime.Today;
+
+            if (fechaNacimiento.Date > hoy)
+            {
+                return false;
+            }
+
+            int edad = hoy.Year - fechaNacimiento.Year;
+
+            if (fechaNacimiento.Date > hoy.AddYears(-edad))
+            {
+                edad--;
+            }
+
+            return edad >= 18 && edad <= 65;
         }
     }
 }

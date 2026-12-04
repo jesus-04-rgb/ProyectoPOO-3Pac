@@ -7,9 +7,9 @@ namespace Donors777.API.Services.CentrosDonacion
     {
         Task<ResponseDto<PageDto<ResponseCentroDonacionDto>>> GetPageAsync(
             string searchTerm = "", int page = 1, int pageSize = 10);
-        Task<ResponseDto<ResponseCentroDonacionDto>> GetOneByIdAsync(int id);
+        Task<ResponseDto<ResponseCentroDonacionDto>> GetOneByIdAsync(Guid id);
         Task<ResponseDto<ResponseCentroDonacionDto>> CreateAsync(CreateCentroDonacionDto dto);
-        Task<ResponseDto<ResponseCentroDonacionDto>> EditAsync(int id, UpdateCentroDonacionDto dto);
-        Task<ResponseDto<ResponseCentroDonacionDto>> DeleteAsync(int id);
+        Task<ResponseDto<ResponseCentroDonacionDto>> EditAsync(Guid id, UpdateCentroDonacionDto dto);
+        Task<ResponseDto<ResponseCentroDonacionDto>> DeleteAsync(Guid id);
     }
 }

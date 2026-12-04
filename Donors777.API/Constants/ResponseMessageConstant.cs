@@ -18,6 +18,8 @@ namespace Donors777.API.Constants
         // Mensajes respecto a los donadores
         public const string DONADOR_ALREADY_EXISTS = "Ya existe un donador registrado con esa identidad";
         public const string DONADOR_NOT_AVAILABLE = "El donador no está disponible para donar";
+        public const string DONADOR_INVALID_AGE = "El donador debe tener entre 18 y 65 años";
+        public const string DONADOR_HAS_SOLICITUDES = "No se puede eliminar el donador porque tiene solicitudes de sangre asignadas";
 
         // Mensajes respecto a las solicitudes de sangre
         public const string DONADOR_ASSIGNED = "El donador ha sido asignado a la solicitud correctamente";

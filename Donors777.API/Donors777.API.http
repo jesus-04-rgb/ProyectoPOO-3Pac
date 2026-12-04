@@ -1,6 +1,137 @@
 @Donors777.API_HostAddress = http://localhost:5145
 
-GET {{Donors777.API_HostAddress}}/weatherforecast/
+### ===================== DONADORES =====================
+
+### Listar donadores (con búsqueda y paginación)
+GET {{Donors777.API_HostAddress}}/api/donadores?searchTerm=&page=1&pageSize=10
 Accept: application/json
 
-###
+### Obtener un donador por id
+GET {{Donors777.API_HostAddress}}/api/donadores/1
+Accept: application/json
+
+### Crear donador
+POST {{Donors777.API_HostAddress}}/api/donadores
+Content-Type: application/json
+
+{
+  "nombre": "Juan",
+  "apellido": "Perez",
+  "dni": "0801-1999-12345",
+  "tipoSangre": "O+",
+  "telefono": "9999-8888",
+  "correo": "juan.perez@correo.com",
+  "fechaNacimiento": "1999-05-10"
+}
+
+### Editar donador
+PUT {{Donors777.API_HostAddress}}/api/donadores/1
+Content-Type: application/json
+
+{
+  "nombre": "Juan",
+  "apellido": "Perez",
+  "dni": "0801-1999-12345",
+  "tipoSangre": "O+",
+  "telefono": "9999-7777",
+  "correo": "juan.perez@correo.com",
+  "fechaNacimiento": "1999-05-10",
+  "fechaUltimaDonacion": null,
+  "disponible": true
+}
+
+### Eliminar donador
+DELETE {{Donors777.API_HostAddress}}/api/donadores/1
+
+
+### ================= SOLICITUDES DE SANGRE =================
+
+### Listar solicitudes (searchTerm: texto, "activa" o "atendida")
+GET {{Donors777.API_HostAddress}}/api/solicitudes-sangre?searchTerm=&page=1&pageSize=10
+Accept: application/json
+
+### Obtener una solicitud por id (incluye donantes disponibles)
+GET {{Donors777.API_HostAddress}}/api/solicitudes-sangre/1
+Accept: application/json
+
+### Crear solicitud (devuelve la solicitud + donantes disponibles)
+POST {{Donors777.API_HostAddress}}/api/solicitudes-sangre
+Content-Type: application/json
+
+{
+  "firstName": "Maria",
+  "lastName": "Lopez",
+  "bloodType": "O+",
+  "hospital": "Hospital Escuela",
+  "contact": "9888-7777",
+  "city": "Tegucigalpa"
+}
+
+### Editar solicitud
+PUT {{Donors777.API_HostAddress}}/api/solicitudes-sangre/1
+Content-Type: application/json
+
+{
+  "firstName": "Maria",
+  "lastName": "Lopez",
+  "bloodType": "O+",
+  "hospital": "Hospital Escuela",
+  "contact": "9888-6666",
+  "city": "Tegucigalpa",
+  "status": true
+}
+
+### Ver donantes disponibles para una solicitud
+GET {{Donors777.API_HostAddress}}/api/solicitudes-sangre/1/donadores-disponibles
+Accept: application/json
+
+### Asignar donador a una solicitud
+PUT {{Donors777.API_HostAddress}}/api/solicitudes-sangre/asignar-donador
+Content-Type: application/json
+
+{
+  "solicitudId": 1,
+  "donadorId": 1
+}
+
+### Eliminar solicitud (si tenía donador, lo vuelve a dejar disponible)
+DELETE {{Donors777.API_HostAddress}}/api/solicitudes-sangre/1
+
+
+### ================= CENTROS DE DONACIÓN =================
+
+### Listar centros
+GET {{Donors777.API_HostAddress}}/api/centrosdonacion?searchTerm=&page=1&pageSize=10
+Accept: application/json
+
+### Obtener un centro por id
+GET {{Donors777.API_HostAddress}}/api/centrosdonacion/1
+Accept: application/json
+
+### Crear centro
+POST {{Donors777.API_HostAddress}}/api/centrosdonacion
+Content-Type: application/json
+
+{
+  "nombre": "Banco de Sangre Hospital Escuela",
+  "direccion": "Boulevard Suyapa",
+  "ciudad": "Tegucigalpa",
+  "telefono": "2232-2322",
+  "horarioAtencion": "Lunes a viernes 7:00 am - 3:00 pm"
+}
+
+### Editar centro
+PUT {{Donors777.API_HostAddress}}/api/centrosdonacion/1
+Content-Type: application/json
+
+{
+  "nombre": "Banco de Sangre Hospital Escuela",
+  "direccion": "Boulevard Suyapa",
+  "ciudad": "Tegucigalpa",
+  "telefono": "2232-2322",
+  "horarioAtencion": "Lunes a sabado 7:00 am - 3:00 pm",
+  "activo": true
+}
+
+### Eliminar centro
+DELETE {{Donors777.API_HostAddress}}/api/centrosdonacion/1
