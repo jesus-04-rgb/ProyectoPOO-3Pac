@@ -35,11 +35,25 @@ namespace Donors777.API.Services.Donadores
 
             IQueryable<DonadorEntity> donadorQuery = _context.Donadores;
 
-            if (!string.IsNullOrEmpty(searchTerm))
+            if (!string.IsNullOrWhiteSpace(searchTerm))
             {
-                donadorQuery = donadorQuery
-                    .Where(d => (d.Nombre + " " + d.Apellido + " " + d.DNI + " " + d.TipoSangre)
-                    .Contains(searchTerm));
+                searchTerm = searchTerm.Trim();
+
+                // Si lo que se escribio es un GUID, se busca por Id
+                if (Guid.TryParse(searchTerm, out Guid idBuscado))
+                {
+                    donadorQuery = donadorQuery.Where(d => d.Id == idBuscado);
+                }
+                else
+                {
+                    // Si no, se busca por nombre, apellido, DNI o tipo de sangre (sin importar mayusculas)
+                    var termino = searchTerm.ToLower();
+
+                    donadorQuery = donadorQuery
+                        .Where(d => (d.Nombre + " " + d.Apellido + " " + d.DNI + " " + d.TipoSangre)
+                        .ToLower()
+                        .Contains(termino));
+                }
             }
 
             int totalItems = await donadorQuery.CountAsync();
@@ -54,7 +68,9 @@ namespace Donors777.API.Services.Donadores
             {
                 StatusCode = HttpStatusCode.OK,
                 Status = true,
-                Message = ResponseMessageConstant.RECORDS_FOUND,
+                Message = totalItems > 0
+                    ? ResponseMessageConstant.RECORDS_FOUND
+                    : ResponseMessageConstant.DONADORES_NOT_FOUND,
                 Data = new PageDto<ResponseDonadorDto>
                 {
                     CurrentPage = page == 0 ? 1 : page,
@@ -79,7 +95,7 @@ namespace Donors777.API.Services.Donadores
                 {
                     StatusCode = HttpStatusCode.NOT_FOUND,
                     Status = false,
-                    Message = ResponseMessageConstant.NOT_FOUND
+                    Message = ResponseMessageConstant.DONADOR_NOT_FOUND
                 };
             }
 
@@ -87,7 +103,7 @@ namespace Donors777.API.Services.Donadores
             {
                 StatusCode = HttpStatusCode.OK,
                 Status = true,
-                Message = ResponseMessageConstant.FOUND,
+                Message = ResponseMessageConstant.DONADOR_FOUND,
                 Data = DonadorMapper.EntityToOneDto(entity)
             };
         }
@@ -144,7 +160,7 @@ namespace Donors777.API.Services.Donadores
                 {
                     StatusCode = HttpStatusCode.NOT_FOUND,
                     Status = false,
-                    Message = ResponseMessageConstant.NOT_FOUND
+                    Message = ResponseMessageConstant.DONADOR_NOT_FOUND
                 };
             }
 
@@ -198,7 +214,7 @@ namespace Donors777.API.Services.Donadores
                 {
                     StatusCode = HttpStatusCode.NOT_FOUND,
                     Status = false,
-                    Message = ResponseMessageConstant.NOT_FOUND
+                    Message = ResponseMessageConstant.DONADOR_NOT_FOUND
                 };
             }
 

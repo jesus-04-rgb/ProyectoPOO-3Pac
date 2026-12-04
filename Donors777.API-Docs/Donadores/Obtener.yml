@@ -1,11 +1,11 @@
 info:
-  name: Borrar Solicitud
+  name: "Obtener "
   type: http
-  seq: 9
+  seq: 3
 
 http:
-  method: DELETE
-  url: http://localhost:5145/
+  method: GET
+  url: "{{PATH_URL}}/Donadores/8916A376-BBC4-47EB-853A-C7068C8BE025"
   auth: inherit
 
 settings:

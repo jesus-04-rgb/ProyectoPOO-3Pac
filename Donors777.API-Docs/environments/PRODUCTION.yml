@@ -1,0 +1,5 @@
+name: PRODUCTION
+variables:
+  - name: PATH_URL
+    value: http://localhost:5145/api
+    description: ""

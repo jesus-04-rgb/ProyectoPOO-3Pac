@@ -1,0 +1,26 @@
+info:
+  name: "Registrar un Centro "
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{PATH_URL}}/centrosdonacion"
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Centro Divvino Niño",
+        "direccion": "Barrio Bella Vista",
+        "ciudad": "Danli",
+        "telefono": "27233354",
+        "horarioAtencion": " Lunes a Viernes de 7:00 am - 8:00 pm"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

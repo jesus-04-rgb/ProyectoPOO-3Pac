@@ -1,0 +1,28 @@
+info:
+  name: Registrar
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{PATH_URL}}/Donadores/"
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Jose",
+        "apellido": "Calimo",
+        "dni": "0413-2000-00011",
+        "tipoSangre": "O-",
+        "telefono": "98771100",
+        "correo": "Camilo02@gmail.com",
+        "fechaNacimiento": "2000-12-04T04:49:08.645Z"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

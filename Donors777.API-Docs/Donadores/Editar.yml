@@ -1,0 +1,30 @@
+info:
+  name: Editar
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{PATH_URL}}/Donadores/EBA26299-E0D6-4D71-99EE-520089DE2BE9"
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Jose",
+        "apellido": "Alvarado|Editado",
+        "dni": "0413-2000-00002",
+        "tipoSangre": "A+",
+        "telefono": "9877-2200",
+        "correo": "jalrado02@gmail.com",
+        "fechaNacimiento": "2000-05-15",
+        "fechaUltimaDonacion": "2026-11-20",
+        "disponible": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

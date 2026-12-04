@@ -1,0 +1,26 @@
+info:
+  name: Cambiar horario centro
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: "{{PATH_URL}}/centrosdonacion/A560271F-029E-4728-9432-D9F953E3CC83"
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Hospital Menjivar",
+        "direccion": "Enfrente de la posta policial",
+        "ciudad": "Choluteca",
+        "telefono": "27221000",
+        "horarioAtencion": "Lunes a Jueves de 6:00 am - 6 :00 pm"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

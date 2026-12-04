@@ -39,7 +39,7 @@ namespace Donors777.API.Controllers
 
         // GET: api/solicitudes-sangre/{id}
         // Obtener una solicitud junto con los donantes disponibles
-        [HttpGet("{id:guid}")]
+        [HttpGet("{id}")]
         public async Task<ActionResult<ResponseDto<CreateSolicitudResponseDto>>> GetById(Guid id)
         {
             var response = await _solicitudSangreService.GetByIdAsync(id);
@@ -61,7 +61,7 @@ namespace Donors777.API.Controllers
 
         // PUT: api/solicitudes-sangre/{id}
         // Editar una solicitud existente
-        [HttpPut("{id:guid}")]
+        [HttpPut("{id}")]
         public async Task<ActionResult<ResponseDto<ResponseSolicitudSangreDto>>> Update(
             Guid id,
             [FromBody] UpdateSolicitudSangreDto dto
@@ -74,7 +74,7 @@ namespace Donors777.API.Controllers
 
         // DELETE: api/solicitudes-sangre/{id}
         // Eliminar una solicitud
-        [HttpDelete("{id:guid}")]
+        [HttpDelete("{id}")]
         public async Task<ActionResult<ResponseDto<bool>>> Delete(Guid id)
         {
             var response = await _solicitudSangreService.DeleteAsync(id);
@@ -84,7 +84,7 @@ namespace Donors777.API.Controllers
 
         // GET: api/solicitudes-sangre/{id}/donadores-disponibles
         // Donantes disponibles con tipo de sangre compatible para la solicitud
-        [HttpGet("{id:guid}/donadores-disponibles")]
+        [HttpGet("{id}/donadores-disponibles")]
         public async Task<ActionResult<ResponseDto<List<ResponseDonadorDto>>>> GetDonadoresDisponibles(Guid id)
         {
             var response = await _solicitudSangreService.GetDonantesDisponiblesAsync(id);

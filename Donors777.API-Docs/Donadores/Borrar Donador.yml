@@ -1,11 +1,14 @@
 info:
-  name: Crear Solicitud
+  name: Borrar Donador
   type: http
-  seq: 8
+  seq: 5
 
 http:
-  method: POST
-  url: http://localhost:5145/
+  method: DELETE
+  url: "{{PATH_URL}}/Donadores/1195B6EB-79BA-4FB1-9875-6AB041267D1E"
+  body:
+    type: json
+    data: ""
   auth: inherit
 
 settings:
