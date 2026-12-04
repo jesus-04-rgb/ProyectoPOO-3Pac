@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Donors777.API.Entities
 {
@@ -6,6 +7,7 @@ namespace Donors777.API.Entities
     {
         [Required]
         [MaxLength(100)]
+        [Column("name")]
         public string? Nombre { get; set; }
 
         [Required]
