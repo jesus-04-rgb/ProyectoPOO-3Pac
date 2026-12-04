@@ -1,15 +1,3 @@
-<<<<<<< Updated upstream
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-
-namespace Donors777.API.Entities
-{
-    public class CentroDonaciónEntity
-    {
-        
-=======
 using System.ComponentModel.DataAnnotations;
 
 namespace Donors777.API.Entities
@@ -36,6 +24,5 @@ namespace Donors777.API.Entities
         public string? HorarioAtencion { get; set; }
 
         public bool Activo { get; set; } = true;
->>>>>>> Stashed changes
     }
 }

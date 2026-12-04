@@ -15,6 +15,7 @@ namespace Donors777.API.Dtos.Donadores
 
         [Required(ErrorMessage = "El DNI es obligatorio")]
         [MaxLength(20)]
+        [RegularExpression(@"^\d{4}-?\d{4}-?\d{5}$", ErrorMessage = "DNI invalido (ej: 0801-1999-12345)")]
         public string? DNI { get; set; }
 
         [Required(ErrorMessage = "El tipo de sangre es obligatorio")]
@@ -23,6 +24,7 @@ namespace Donors777.API.Dtos.Donadores
 
         [Required(ErrorMessage = "El telefono es obligatorio")]
         [MaxLength(20)]
+        [RegularExpression(@"^\d{4}-?\d{4}$", ErrorMessage = "Telefono invalido (ej: 9999-8888)")]
         public string? Telefono { get; set; }
 
         [EmailAddress(ErrorMessage = "Formato de correo invalido")]

@@ -2,7 +2,7 @@ namespace Donors777.API.Dtos.CentrosDonacion
 {
     public class ResponseCentroDonacionDto
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         public string? Nombre { get; set; }
         public string? Direccion { get; set; }
         public string? Ciudad { get; set; }

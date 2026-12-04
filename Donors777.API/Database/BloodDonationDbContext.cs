@@ -15,6 +15,8 @@ namespace Donors777.API.Database
 
         public DbSet<SolicitudSangreEntity> SolicitudesSangre { get; set; }
 
+        public DbSet<CentroDonacionEntity> CentrosDonacion { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

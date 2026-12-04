@@ -69,7 +69,7 @@ namespace Donors777.API.Services.CentrosDonacion
         }
 
 
-        public async Task<ResponseDto<ResponseCentroDonacionDto>> GetOneByIdAsync(int id)
+        public async Task<ResponseDto<ResponseCentroDonacionDto>> GetOneByIdAsync(Guid id)
         {
             var entity = await _context.CentrosDonacion.FirstOrDefaultAsync(c => c.Id == id);
 
@@ -110,7 +110,7 @@ namespace Donors777.API.Services.CentrosDonacion
         }
 
 
-        public async Task<ResponseDto<ResponseCentroDonacionDto>> EditAsync(int id, UpdateCentroDonacionDto dto)
+        public async Task<ResponseDto<ResponseCentroDonacionDto>> EditAsync(Guid id, UpdateCentroDonacionDto dto)
         {
             var entity = await _context.CentrosDonacion.FirstOrDefaultAsync(c => c.Id == id);
 
@@ -139,7 +139,7 @@ namespace Donors777.API.Services.CentrosDonacion
         }
 
 
-        public async Task<ResponseDto<ResponseCentroDonacionDto>> DeleteAsync(int id)
+        public async Task<ResponseDto<ResponseCentroDonacionDto>> DeleteAsync(Guid id)
         {
             var entity = await _context.CentrosDonacion.FirstOrDefaultAsync(c => c.Id == id);
 

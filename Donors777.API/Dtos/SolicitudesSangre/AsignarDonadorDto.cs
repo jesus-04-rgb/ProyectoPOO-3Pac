@@ -6,11 +6,9 @@ namespace Donors777.API.Dtos.SolicitudesSangre
     public class AsignarDonadorDto
     {
         [Required(ErrorMessage = "La solicitud es obligatoria")]
-        [Range(1, int.MaxValue, ErrorMessage = "El id de la solicitud no es valido")]
-        public int SolicitudId { get; set; }
+        public Guid SolicitudId { get; set; }
 
         [Required(ErrorMessage = "El donador es obligatorio")]
-        [Range(1, int.MaxValue, ErrorMessage = "El id del donador no es valido")]
-        public int DonadorId { get; set; }
+        public Guid DonadorId { get; set; }
     }
 }

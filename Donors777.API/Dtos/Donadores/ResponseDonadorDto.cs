@@ -3,7 +3,7 @@ namespace Donors777.API.Dtos.Donadores
     // Lo que devuelve la API cuando se consulta un donador
     public class ResponseDonadorDto
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         public string? Nombre { get; set; }
         public string? Apellido { get; set; }
         public string? DNI { get; set; }
