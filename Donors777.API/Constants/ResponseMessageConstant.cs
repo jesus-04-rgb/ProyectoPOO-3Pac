@@ -15,7 +15,15 @@ namespace Donors777.API.Constants
         public const string BAD_REQUEST = "Los datos enviados no son válidos";
         public const string INTERNAL_SERVER_ERROR = "Ocurrió un error interno en el servidor";
 
+        // Mensajes respecto a los centros de donacion
+        public const string CENTRO_FOUND = "Centro de donación encontrado correctamente";
+        public const string CENTRO_NOT_FOUND = "Centro de donación no encontrado";
+        public const string CENTROS_NOT_FOUND = "No se encontraron centros de donación";
+
         // Mensajes respecto a los donadores
+        public const string DONADOR_FOUND = "Donador encontrado correctamente";
+        public const string DONADOR_NOT_FOUND = "Donador no encontrado";
+        public const string DONADORES_NOT_FOUND = "No se encontraron donadores";
         public const string DONADOR_ALREADY_EXISTS = "Ya existe un donador registrado con esa identidad";
         public const string DONADOR_NOT_AVAILABLE = "El donador no está disponible para donar";
         public const string DONADOR_INVALID_AGE = "El donador debe tener entre 18 y 65 años";

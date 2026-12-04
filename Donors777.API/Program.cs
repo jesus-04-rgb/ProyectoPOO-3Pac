@@ -10,7 +10,13 @@ using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers()
+builder.Services.AddControllers(options =>
+    {
+        // Mensajes en español cuando un valor de la ruta o del body no tiene el formato correcto (ej: un GUID mal escrito)
+        options.ModelBindingMessageProvider.SetValueIsInvalidAccessor(valor => $"El valor '{valor}' no es válido");
+        options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((valor, campo) => $"El valor '{valor}' no es válido para {campo}");
+        options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(valor => $"El valor '{valor}' no puede estar vacío");
+    })
     .ConfigureApiBehaviorOptions(options =>
     {
         // Los errores de validacion de los DTOs se devuelven con el mismo formato ResponseDto

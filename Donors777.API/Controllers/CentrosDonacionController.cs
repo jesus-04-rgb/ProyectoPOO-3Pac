@@ -1,3 +1,4 @@
+using Donors777.API.Constants;
 using Donors777.API.Dtos.CentrosDonacion;
 using Donors777.API.Dtos.Common;
 using Donors777.API.Services.CentrosDonacion;
@@ -31,10 +32,22 @@ namespace Donors777.API.Controllers
             });
         }
 
-        [HttpGet("{id:guid}")]
-        public async Task<ActionResult<ResponseDto<ResponseCentroDonacionDto>>> GetOne(Guid id)
+        [HttpGet("{id}")]
+        public async Task<ActionResult<ResponseDto<ResponseCentroDonacionDto>>> GetOne(string id)
         {
-            var response = await _centroService.GetOneByIdAsync(id);
+            // Si el id no tiene formato de GUID, se responde que el centro no existe
+            if (!Guid.TryParse(id, out Guid centroId))
+            {
+                return StatusCode(HttpStatusCode.NOT_FOUND, new ResponseDto<ResponseCentroDonacionDto>
+                {
+                    StatusCode = HttpStatusCode.NOT_FOUND,
+                    Status = false,
+                    Message = ResponseMessageConstant.CENTRO_NOT_FOUND,
+                    Data = null
+                });
+            }
+
+            var response = await _centroService.GetOneByIdAsync(centroId);
 
             return StatusCode(response.StatusCode, new ResponseDto<ResponseCentroDonacionDto>
             {
@@ -59,7 +72,7 @@ namespace Donors777.API.Controllers
             });
         }
 
-        [HttpPut("{id:guid}")]
+        [HttpPut("{id}")]
         public async Task<ActionResult<ResponseDto<ResponseCentroDonacionDto>>> Put(Guid id, [FromBody] UpdateCentroDonacionDto dto)
         {
             var response = await _centroService.EditAsync(id, dto);
@@ -73,7 +86,7 @@ namespace Donors777.API.Controllers
             });
         }
 
-        [HttpDelete("{id:guid}")]
+        [HttpDelete("{id}")]
         public async Task<ActionResult<ResponseDto<ResponseCentroDonacionDto>>> Delete(Guid id)
         {
             var response = await _centroService.DeleteAsync(id);

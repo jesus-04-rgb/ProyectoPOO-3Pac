@@ -31,7 +31,7 @@ namespace Donors777.API.Controllers
             });
         }
 
-        [HttpGet("{id:guid}")]
+        [HttpGet("{id}")]
         public async Task<ActionResult<ResponseDto<ResponseDonadorDto>>> GetOne(Guid id)
         {
             var response = await _donadorService.GetOneByIdAsync(id);
@@ -59,7 +59,7 @@ namespace Donors777.API.Controllers
             });
         }
 
-        [HttpPut("{id:guid}")]
+        [HttpPut("{id}")]
         public async Task<ActionResult<ResponseDto<ResponseDonadorDto>>> Put(Guid id, [FromBody] UpdateDonadorDto dto)
         {
             var response = await _donadorService.EditAsync(id, dto);
@@ -73,7 +73,7 @@ namespace Donors777.API.Controllers
             });
         }
 
-        [HttpDelete("{id:guid}")]
+        [HttpDelete("{id}")]
         public async Task<ActionResult<ResponseDto<ResponseDonadorDto>>> Delete(Guid id)
         {
             var response = await _donadorService.DeleteAsync(id);

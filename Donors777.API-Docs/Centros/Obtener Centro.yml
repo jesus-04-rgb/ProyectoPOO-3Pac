@@ -1,11 +1,11 @@
 info:
-  name: Actualizar Donador
+  name: Obtener Centro
   type: http
-  seq: 10
+  seq: 2
 
 http:
-  method: PUT
-  url: http://localhost:5145/
+  method: GET
+  url: "{{PATH_URL}}/centrosdonacion/"
   auth: inherit
 
 settings:

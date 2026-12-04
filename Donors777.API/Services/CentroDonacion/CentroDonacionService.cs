@@ -35,11 +35,25 @@ namespace Donors777.API.Services.CentrosDonacion
 
             IQueryable<CentroDonacionEntity> centroQuery = _context.CentrosDonacion;
 
-            if (!string.IsNullOrEmpty(searchTerm))
+            if (!string.IsNullOrWhiteSpace(searchTerm))
             {
-                centroQuery = centroQuery
-                    .Where(c => (c.Nombre + " " + c.Ciudad + " " + c.Direccion)
-                    .Contains(searchTerm));
+                searchTerm = searchTerm.Trim();
+
+                // Si lo que se escribio es un GUID, se busca por Id
+                if (Guid.TryParse(searchTerm, out Guid idBuscado))
+                {
+                    centroQuery = centroQuery.Where(c => c.Id == idBuscado);
+                }
+                else
+                {
+                    // Si no, se busca por nombre, ciudad o direccion (sin importar mayusculas)
+                    var termino = searchTerm.ToLower();
+
+                    centroQuery = centroQuery
+                        .Where(c => (c.Nombre + " " + c.Ciudad + " " + c.Direccion)
+                        .ToLower()
+                        .Contains(termino));
+                }
             }
 
             int totalItems = await centroQuery.CountAsync();
@@ -54,7 +68,9 @@ namespace Donors777.API.Services.CentrosDonacion
             {
                 StatusCode = HttpStatusCode.OK,
                 Status = true,
-                Message = ResponseMessageConstant.RECORDS_FOUND,
+                Message = totalItems > 0
+                    ? ResponseMessageConstant.RECORDS_FOUND
+                    : ResponseMessageConstant.CENTROS_NOT_FOUND,
                 Data = new PageDto<ResponseCentroDonacionDto>
                 {
                     CurrentPage = page == 0 ? 1 : page,
@@ -79,7 +95,7 @@ namespace Donors777.API.Services.CentrosDonacion
                 {
                     StatusCode = HttpStatusCode.NOT_FOUND,
                     Status = false,
-                    Message = ResponseMessageConstant.NOT_FOUND
+                    Message = ResponseMessageConstant.CENTRO_NOT_FOUND
                 };
             }
 
@@ -87,7 +103,7 @@ namespace Donors777.API.Services.CentrosDonacion
             {
                 StatusCode = HttpStatusCode.OK,
                 Status = true,
-                Message = ResponseMessageConstant.FOUND,
+                Message = ResponseMessageConstant.CENTRO_FOUND,
                 Data = CentroDonacionMappers.EntityToOneDto(entity)
             };
         }
@@ -120,7 +136,7 @@ namespace Donors777.API.Services.CentrosDonacion
                 {
                     StatusCode = HttpStatusCode.NOT_FOUND,
                     Status = false,
-                    Message = ResponseMessageConstant.NOT_FOUND
+                    Message = ResponseMessageConstant.CENTRO_NOT_FOUND
                 };
             }
 
@@ -149,7 +165,7 @@ namespace Donors777.API.Services.CentrosDonacion
                 {
                     StatusCode = HttpStatusCode.NOT_FOUND,
                     Status = false,
-                    Message = ResponseMessageConstant.NOT_FOUND
+                    Message = ResponseMessageConstant.CENTRO_NOT_FOUND
                 };
             }
 
