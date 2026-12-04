@@ -18,6 +18,11 @@ namespace Donors777.API.Entities
         [Column("blood_type")]
         public string BloodType { get; set; } = string.Empty;
 
+        // Genero del paciente
+        [MaxLength(10)]
+        [Column("gender")]
+        public string? Gender { get; set; }
+
         [Required]
         [Column("hospital")]
         public string Hospital { get; set; } = string.Empty;

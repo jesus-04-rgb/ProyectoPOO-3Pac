@@ -22,6 +22,10 @@ namespace Donors777.API.Dtos.Donadores
         [RegularExpression("^(A|B|AB|O)[+-]$", ErrorMessage = "Tipo de sangre invalido (ej: O+, A-, AB+)")]
         public string? TipoSangre { get; set; }
 
+        [Required(ErrorMessage = "El genero es obligatorio")]
+        [RegularExpression("^(Masculino|Femenino)$", ErrorMessage = "Genero invalido (Masculino o Femenino)")]
+        public string? Genero { get; set; }
+
         [Required(ErrorMessage = "El telefono es obligatorio")]
         [MaxLength(20)]
         [RegularExpression(@"^\d{4}-?\d{4}$", ErrorMessage = "Telefono invalido (ej: 9999-8888)")]

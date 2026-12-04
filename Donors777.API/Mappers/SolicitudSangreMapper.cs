@@ -13,6 +13,7 @@ namespace Donors777.API.Mappers
                 FirstName = dto.FirstName ?? string.Empty,
                 LastName = dto.LastName ?? string.Empty,
                 BloodType = dto.BloodType ?? string.Empty,
+                Gender = dto.Gender,
                 Hospital = dto.Hospital ?? string.Empty,
                 Contact = dto.Contact ?? string.Empty,
                 City = dto.City ?? string.Empty,
@@ -32,13 +33,14 @@ namespace Donors777.API.Mappers
                 FirstName = entity.FirstName,
                 LastName = entity.LastName,
                 BloodType = entity.BloodType,
+                Gender = entity.Gender,
                 Hospital = entity.Hospital,
                 Contact = entity.Contact,
                 City = entity.City,
                 Status = entity.Status,
                 DonadorId = entity.DonadorId,
 
-                // Solo trae el nombre si se cargó el donador con .Include()
+                // Solo trae el nombre si se cargó el donador 
                 DonadorNombre = entity.Donador != null
                     ? $"{entity.Donador.Nombre} {entity.Donador.Apellido}"
                     : null,
@@ -53,6 +55,7 @@ namespace Donors777.API.Mappers
             entity.FirstName = dto.FirstName ?? string.Empty;
             entity.LastName = dto.LastName ?? string.Empty;
             entity.BloodType = dto.BloodType ?? string.Empty;
+            entity.Gender = dto.Gender;
             entity.Hospital = dto.Hospital ?? string.Empty;
             entity.Contact = dto.Contact ?? string.Empty;
             entity.City = dto.City ?? string.Empty;
