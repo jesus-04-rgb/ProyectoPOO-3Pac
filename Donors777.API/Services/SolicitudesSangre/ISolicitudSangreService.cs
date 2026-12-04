@@ -7,7 +7,7 @@ namespace Donors777.API.Services.SolicitudesSangre
     public interface ISolicitudSangreService
     {
         Task<ResponseDto<PageDto<ResponseSolicitudSangreDto>>> GetPageAsync(string searchTerm = "", int page = 1, int pageSize = 10);
-        Task<ResponseDto<CreateSolicitudResponseDto>> GetByIdAsync(Guid id);
+        Task<ResponseDto<ResponseSolicitudSangreDto>> GetByIdAsync(Guid id);
         Task<ResponseDto<CreateSolicitudResponseDto>> CreateAsync(CreateSolicitudSangreDto dto);
         Task<ResponseDto<ResponseSolicitudSangreDto>> UpdateAsync(Guid id, UpdateSolicitudSangreDto dto);
         Task<ResponseDto<bool>> DeleteAsync(Guid id);

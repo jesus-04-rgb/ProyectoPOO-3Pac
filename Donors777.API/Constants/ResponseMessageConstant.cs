@@ -33,6 +33,9 @@ namespace Donors777.API.Constants
         public const string DONADOR_ASSIGNED = "El donador ha sido asignado a la solicitud correctamente";
         public const string DONADOR_ALREADY_ASSIGNED = "La solicitud ya tiene un donador asignado";
         public const string BLOOD_TYPE_INCOMPATIBLE = "El tipo de sangre del donador no es compatible con la solicitud";
+        public const string SOLICITUD_FOUND = "Solicitud de sangre encontrada correctamente";
+        public const string SOLICITUD_NOT_FOUND = "Solicitud de sangre no encontrada";
+        public const string SOLICITUDES_NOT_FOUND = "No se encontraron solicitudes de sangre";
         public const string SOLICITUD_CLOSED = "La solicitud ya fue completada o cancelada";
     }
 }

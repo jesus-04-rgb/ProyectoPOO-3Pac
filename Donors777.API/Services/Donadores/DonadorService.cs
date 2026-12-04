@@ -21,7 +21,7 @@ namespace Donors777.API.Services.Donadores
             PAGE_SIZE_LIMIT = configuration.GetValue<int>("PageSizeLimit");
         }
 
-        // Lista paginada con filtro de busqueda
+        // esta es una lista paginada con filtro de busqueda
         public async Task<ResponseDto<PageDto<ResponseDonadorDto>>> GetPageAsync(
             string searchTerm = "", int page = 1, int pageSize = 10)
         {
@@ -44,9 +44,17 @@ namespace Donors777.API.Services.Donadores
                 {
                     donadorQuery = donadorQuery.Where(d => d.Id == idBuscado);
                 }
+                else if (searchTerm.Length == 1 && char.IsLetter(searchTerm[0]))
+                {
+                    // Si se escribio una sola letra, se buscan los donadores disponibles cuyo nombre empieza con esa inicial
+                    var inicial = searchTerm.ToLower();
+
+                    donadorQuery = donadorQuery
+                        .Where(d => d.Disponible && d.Nombre!.ToLower().StartsWith(inicial));
+                }
                 else
                 {
-                    // Si no, se busca por nombre, apellido, DNI o tipo de sangre (sin importar mayusculas)
+                    // Si no se busca por nombre, apellido, DNI o tipo de sangre 
                     var termino = searchTerm.ToLower();
 
                     donadorQuery = donadorQuery

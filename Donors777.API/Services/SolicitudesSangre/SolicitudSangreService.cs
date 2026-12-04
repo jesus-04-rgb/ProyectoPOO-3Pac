@@ -45,7 +45,11 @@ namespace Donors777.API.Services.SolicitudesSangre
             {
                 searchTerm = searchTerm.Trim().ToLower();
 
-                if (searchTerm == "activa" || searchTerm == "true")
+                if (Guid.TryParse(searchTerm, out Guid idBuscado))
+                {
+                    solicitudQuery = solicitudQuery.Where(s => s.Id == idBuscado);
+                }
+                else if (searchTerm == "activa" || searchTerm == "true")
                 {
                     solicitudQuery = solicitudQuery.Where(s => s.Status);
                 }
@@ -101,13 +105,13 @@ namespace Donors777.API.Services.SolicitudesSangre
                 Status = true,
                 Message = totalRows > 0
                     ? ResponseMessageConstant.RECORDS_FOUND
-                    : ResponseMessageConstant.RECORDS_NOT_FOUND,
+                    : ResponseMessageConstant.SOLICITUDES_NOT_FOUND,
                 Data = pageData
             };
         }
 
-        // Obtener una solicitud junto con los donantes disponibles
-        public async Task<ResponseDto<CreateSolicitudResponseDto>> GetByIdAsync(Guid id)
+        // aqui se obtiene una sola solicitud por su Id (con el nombre del donador si ya tiene uno asignado)
+        public async Task<ResponseDto<ResponseSolicitudSangreDto>> GetByIdAsync(Guid id)
         {
             var solicitud = await _context.SolicitudesSangre
                 .AsNoTracking()
@@ -116,32 +120,25 @@ namespace Donors777.API.Services.SolicitudesSangre
 
             if (solicitud is null)
             {
-                return new ResponseDto<CreateSolicitudResponseDto>
+                return new ResponseDto<ResponseSolicitudSangreDto>
                 {
                     StatusCode = HttpStatusCode.NOT_FOUND,
                     Status = false,
-                    Message = "Solicitud no encontrada."
+                    Message = ResponseMessageConstant.SOLICITUD_NOT_FOUND,
+                    Data = null
                 };
             }
 
-            var donantes = await BuscarDonantesDisponiblesAsync(solicitud.BloodType);
-
-            return new ResponseDto<CreateSolicitudResponseDto>
+            return new ResponseDto<ResponseSolicitudSangreDto>
             {
                 StatusCode = HttpStatusCode.OK,
                 Status = true,
-                Message = donantes.Count > 0
-                    ? "Solicitud encontrada. Se encontraron donantes disponibles."
-                    : "Solicitud encontrada, pero no hay donantes disponibles.",
-                Data = new CreateSolicitudResponseDto
-                {
-                    Solicitud = SolicitudSangreMapper.ToDto(solicitud),
-                    DonantesDisponibles = donantes.Select(DonadorMapper.EntityToOneDto).ToList()
-                }
+                Message = ResponseMessageConstant.SOLICITUD_FOUND,
+                Data = SolicitudSangreMapper.ToDto(solicitud)
             };
         }
 
-        // Crear una solicitud y devolver los donantes disponibles compatibles
+        // aqui se crea una solicitud y devuelve los donantes disponibles compatibles
         public async Task<ResponseDto<CreateSolicitudResponseDto>> CreateAsync(CreateSolicitudSangreDto dto)
         {
             var solicitud = SolicitudSangreMapper.ToEntity(dto);
@@ -166,7 +163,7 @@ namespace Donors777.API.Services.SolicitudesSangre
             };
         }
 
-        // Editar una solicitud existente
+        // aqui se edita una solicitud existente
         public async Task<ResponseDto<ResponseSolicitudSangreDto>> UpdateAsync(Guid id, UpdateSolicitudSangreDto dto)
         {
             var solicitud = await _context.SolicitudesSangre
@@ -179,7 +176,7 @@ namespace Donors777.API.Services.SolicitudesSangre
                 {
                     StatusCode = HttpStatusCode.NOT_FOUND,
                     Status = false,
-                    Message = "Solicitud no encontrada."
+                    Message = ResponseMessageConstant.SOLICITUD_NOT_FOUND
                 };
             }
 
@@ -195,7 +192,7 @@ namespace Donors777.API.Services.SolicitudesSangre
             };
         }
 
-        // Eliminar una solicitud (si tenía donador, se libera)
+        // aqui se elimina una solicitud (si tenía donador, se libera)
         public async Task<ResponseDto<bool>> DeleteAsync(Guid id)
         {
             var solicitud = await _context.SolicitudesSangre.FindAsync(id);
@@ -206,7 +203,7 @@ namespace Donors777.API.Services.SolicitudesSangre
                 {
                     StatusCode = HttpStatusCode.NOT_FOUND,
                     Status = false,
-                    Message = "Solicitud no encontrada.",
+                    Message = ResponseMessageConstant.SOLICITUD_NOT_FOUND,
                     Data = false
                 };
             }
@@ -236,7 +233,7 @@ namespace Donors777.API.Services.SolicitudesSangre
             };
         }
 
-        // Donantes disponibles con el mismo tipo de sangre de la solicitud
+        // aqui se obtienen los donantes disponibles con el mismo tipo de sangre de la solicitud
         public async Task<ResponseDto<List<ResponseDonadorDto>>> GetDonantesDisponiblesAsync(Guid solicitudId)
         {
             var solicitud = await _context.SolicitudesSangre
@@ -249,7 +246,7 @@ namespace Donors777.API.Services.SolicitudesSangre
                 {
                     StatusCode = HttpStatusCode.NOT_FOUND,
                     Status = false,
-                    Message = "Solicitud no encontrada.",
+                    Message = ResponseMessageConstant.SOLICITUD_NOT_FOUND,
                     Data = new List<ResponseDonadorDto>()
                 };
             }
@@ -278,7 +275,7 @@ namespace Donors777.API.Services.SolicitudesSangre
             };
         }
 
-        // Asignar un donador a una solicitud
+        // aqui se asigna un donador a una solicitud
         public async Task<ResponseDto<ResponseSolicitudSangreDto>> AsignarDonadorAsync(Guid solicitudId, Guid donadorId)
         {
             var solicitud = await _context.SolicitudesSangre
@@ -290,7 +287,7 @@ namespace Donors777.API.Services.SolicitudesSangre
                 {
                     StatusCode = HttpStatusCode.NOT_FOUND,
                     Status = false,
-                    Message = "Solicitud no encontrada."
+                    Message = ResponseMessageConstant.SOLICITUD_NOT_FOUND
                 };
             }
 
