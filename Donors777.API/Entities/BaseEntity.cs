@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Donors777.API.Entities
 {
@@ -7,7 +8,9 @@ namespace Donors777.API.Entities
     {
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
-       public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
-       public DateTime? FechaActualizacion { get; set; }
+        [Column("created_date")]
+        public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
+        [Column("updated_date")]
+        public DateTime? FechaActualizacion { get; set; }
     }
 }

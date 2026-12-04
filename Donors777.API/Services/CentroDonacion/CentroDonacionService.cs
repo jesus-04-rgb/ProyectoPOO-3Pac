@@ -46,7 +46,7 @@ namespace Donors777.API.Services.CentrosDonacion
                 }
                 else
                 {
-                    // Si no, se busca por nombre, ciudad o direccion (sin importar mayusculas)
+                    // Si no, se busca por nombre, ciudad o direccion 
                     var termino = searchTerm.ToLower();
 
                     centroQuery = centroQuery

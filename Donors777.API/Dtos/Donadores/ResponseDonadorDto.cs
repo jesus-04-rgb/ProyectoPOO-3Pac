@@ -8,6 +8,7 @@ namespace Donors777.API.Dtos.Donadores
         public string? Apellido { get; set; }
         public string? DNI { get; set; }
         public string? TipoSangre { get; set; }
+        public string? Genero { get; set; }
         public string? Telefono { get; set; }
         public string? Correo { get; set; }
         public DateTime FechaNacimiento { get; set; }

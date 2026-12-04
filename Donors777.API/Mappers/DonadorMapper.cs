@@ -15,6 +15,7 @@ namespace Donors777.API.Mappers
                 Apellido = entity.Apellido,
                 DNI = entity.DNI,
                 TipoSangre = entity.TipoSangre,
+                Genero = entity.Genero,
                 Telefono = entity.Telefono,
                 Correo = entity.Correo,
                 FechaNacimiento = entity.FechaNacimiento,
@@ -33,6 +34,7 @@ namespace Donors777.API.Mappers
                 Apellido = dto.Apellido,
                 DNI = dto.DNI,
                 TipoSangre = dto.TipoSangre,
+                Genero = dto.Genero,
                 Telefono = dto.Telefono,
                 Correo = dto.Correo,
                 FechaNacimiento = dto.FechaNacimiento,
@@ -47,6 +49,7 @@ namespace Donors777.API.Mappers
             entity.Apellido = dto.Apellido;
             entity.DNI = dto.DNI;
             entity.TipoSangre = dto.TipoSangre;
+            entity.Genero = dto.Genero;
             entity.Telefono = dto.Telefono;
             entity.Correo = dto.Correo;
             entity.FechaNacimiento = dto.FechaNacimiento;
@@ -66,6 +69,7 @@ namespace Donors777.API.Mappers
                 Apellido = entity.Apellido,
                 DNI = entity.DNI,
                 TipoSangre = entity.TipoSangre,
+                Genero = entity.Genero,
                 Telefono = entity.Telefono,
                 Correo = entity.Correo,
                 FechaNacimiento = entity.FechaNacimiento,
