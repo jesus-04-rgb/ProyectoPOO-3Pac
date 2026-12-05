@@ -47,19 +47,19 @@ namespace Donors777.API.Services.Donadores
                 else if (searchTerm.Length == 1 && char.IsLetter(searchTerm[0]))
                 {
                     // Si se escribio una sola letra, se buscan los donadores disponibles cuyo nombre empieza con esa inicial
-                    var inicial = searchTerm.ToLower();
+                    var inicial = searchTerm.Trim().ToLower().Replace("á", "a").Replace("é", "e").Replace("í", "i").Replace("ó", "o").Replace("ú", "u").Replace("ñ", "n").Replace("ü", "u");
 
                     donadorQuery = donadorQuery
-                        .Where(d => d.Disponible && d.Nombre!.ToLower().StartsWith(inicial));
+                        .Where(d => d.Disponible && d.Nombre!.ToLower().Replace("á", "a").Replace("é", "e").Replace("í", "i").Replace("ó", "o").Replace("ú", "u").Replace("Á", "a").Replace("É", "e").Replace("Í", "i").Replace("Ó", "o").Replace("Ú", "u").Replace("ñ", "n").Replace("Ñ", "n").Replace("ü", "u").StartsWith(inicial));
                 }
                 else
                 {
                     // Si no se busca por nombre, apellido, DNI o tipo de sangre 
-                    var termino = searchTerm.ToLower();
+                    var termino = searchTerm.Trim().ToLower().Replace("á", "a").Replace("é", "e").Replace("í", "i").Replace("ó", "o").Replace("ú", "u").Replace("ñ", "n").Replace("ü", "u");
 
                     donadorQuery = donadorQuery
                         .Where(d => (d.Nombre + " " + d.Apellido + " " + d.DNI + " " + d.TipoSangre)
-                        .ToLower()
+                        .ToLower().Replace("á", "a").Replace("é", "e").Replace("í", "i").Replace("ó", "o").Replace("ú", "u").Replace("Á", "a").Replace("É", "e").Replace("Í", "i").Replace("Ó", "o").Replace("Ú", "u").Replace("ñ", "n").Replace("Ñ", "n").Replace("ü", "u")
                         .Contains(termino));
                 }
             }

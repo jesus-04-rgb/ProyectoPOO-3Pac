@@ -46,12 +46,12 @@ namespace Donors777.API.Services.CentrosDonacion
                 }
                 else
                 {
-                    // Si no, se busca por nombre, ciudad o direccion 
-                    var termino = searchTerm.ToLower();
+                    // Si no, se busca por nombre, ciudad o direccion (sin importar mayusculas ni tildes)
+                    var termino = searchTerm.Trim().ToLower().Replace("á", "a").Replace("é", "e").Replace("í", "i").Replace("ó", "o").Replace("ú", "u").Replace("ñ", "n").Replace("ü", "u");
 
                     centroQuery = centroQuery
                         .Where(c => (c.Nombre + " " + c.Ciudad + " " + c.Direccion)
-                        .ToLower()
+                        .ToLower().Replace("á", "a").Replace("é", "e").Replace("í", "i").Replace("ó", "o").Replace("ú", "u").Replace("Á", "a").Replace("É", "e").Replace("Í", "i").Replace("Ó", "o").Replace("Ú", "u").Replace("ñ", "n").Replace("Ñ", "n").Replace("ü", "u")
                         .Contains(termino));
                 }
             }

@@ -5,7 +5,20 @@ info:
 
 http:
   method: PUT
-  url: ""
+  url: "{{PATH_URL}}/solicitudes-sangre/C7D429D0-7742-47E8-9596-8C6F2B5F8A73"
+  body:
+    type: json
+    data: |2-
+        {
+          
+              "firstName": "María",
+              "lastName": "Rodríguez|Editado",
+              "bloodType": "B+",
+              "hospital": "Hospital Leonardo Martínez",
+              "contact": "54202046",
+              "city": "Choluteca",
+              "status": true
+        }
   auth: inherit
 
 settings:

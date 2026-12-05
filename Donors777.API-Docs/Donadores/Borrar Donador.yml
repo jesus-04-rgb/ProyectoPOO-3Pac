@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{PATH_URL}}/Donadores/1195B6EB-79BA-4FB1-9875-6AB041267D1E"
+  url: "{{PATH_URL}}/Donadores/1BB9873E-772B-4486-AF8E-B42515464EAC"
   body:
     type: json
     data: ""

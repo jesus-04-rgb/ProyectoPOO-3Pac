@@ -1,11 +1,11 @@
 info:
   name: Ver donantes disponibles
   type: http
-  seq: 6
+  seq: 5
 
 http:
   method: GET
-  url: ""
+  url: "{{PATH_URL}}/solicitudes-sangre/904F3C40-05FD-4E58-AD69-2A3DDD2BDB9F"
   auth: inherit
 
 settings:

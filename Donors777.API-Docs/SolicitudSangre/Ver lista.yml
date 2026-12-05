@@ -5,7 +5,14 @@ info:
 
 http:
   method: GET
-  url: ""
+  url: "{{PATH_URL}}/solicitudes-sangre/?PageSize=1&Page=10"
+  params:
+    - name: PageSize
+      value: "1"
+      type: query
+    - name: Page
+      value: "10"
+      type: query
   auth: inherit
 
 settings:

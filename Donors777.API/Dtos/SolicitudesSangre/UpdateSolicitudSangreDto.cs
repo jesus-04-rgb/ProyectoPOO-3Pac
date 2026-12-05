@@ -18,7 +18,7 @@ namespace Donors777.API.Dtos.SolicitudesSangre
         public string? BloodType { get; set; }
 
         [Required(ErrorMessage = "El genero es obligatorio")]
-        [RegularExpression("^(Masculino|Femenino)$", ErrorMessage = "Genero invalido (Masculino o Femenino)")]
+        [RegularExpression("^(M|F)$", ErrorMessage = "Genero invalido (M o F)")]
         public string? Gender { get; set; }
 
         [Required(ErrorMessage = "El hospital es obligatorio")]

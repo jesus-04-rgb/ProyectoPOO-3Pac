@@ -43,7 +43,7 @@ namespace Donors777.API.Services.SolicitudesSangre
             // Buscar por paciente, sangre, hospital, contacto, ciudad o estado
             if (!string.IsNullOrEmpty(searchTerm))
             {
-                searchTerm = searchTerm.Trim().ToLower();
+                searchTerm = searchTerm.Trim().ToLower().Replace("á", "a").Replace("é", "e").Replace("í", "i").Replace("ó", "o").Replace("ú", "u").Replace("ñ", "n").Replace("ü", "u");
 
                 if (Guid.TryParse(searchTerm, out Guid idBuscado))
                 {
@@ -68,7 +68,7 @@ namespace Donors777.API.Services.SolicitudesSangre
                             s.Contact + " " +
                             s.City
                         )
-                        .ToLower()
+                        .ToLower().Replace("á", "a").Replace("é", "e").Replace("í", "i").Replace("ó", "o").Replace("ú", "u").Replace("Á", "a").Replace("É", "e").Replace("Í", "i").Replace("Ó", "o").Replace("Ú", "u").Replace("ñ", "n").Replace("Ñ", "n").Replace("ü", "u")
                         .Contains(searchTerm)
                     );
                 }

@@ -5,7 +5,7 @@ info:
 
 http:
   method: PUT
-  url: "{{PATH_URL}}/Donadores/EBA26299-E0D6-4D71-99EE-520089DE2BE9"
+  url: "{{PATH_URL}}/Donadores/B748ABE7-630A-4FBC-AB58-B9DD2E4FE4BB"
   body:
     type: json
     data: |-
