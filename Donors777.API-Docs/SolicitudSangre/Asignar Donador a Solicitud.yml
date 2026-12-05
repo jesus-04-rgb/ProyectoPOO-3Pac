@@ -1,11 +1,18 @@
 info:
   name: Asignar Donador a Solicitud
   type: http
-  seq: 7
+  seq: 6
 
 http:
   method: PUT
-  url: ""
+  url: "{{PATH_URL}}/solicitudes-sangre/asignar-donador"
+  body:
+    type: json
+    data: |-
+      {
+        "solicitudId": "C8D4C65B-8B87-4FE2-BE2F-ED733257330E",
+        "donadorId": "B585EA87-F0F3-4B42-A230-4FFBE7B673BB"
+      }
   auth: inherit
 
 settings:

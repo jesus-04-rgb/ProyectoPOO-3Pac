@@ -23,7 +23,7 @@ namespace Donors777.API.Dtos.Donadores
         public string? TipoSangre { get; set; }
 
         [Required(ErrorMessage = "El genero es obligatorio")]
-        [RegularExpression("^(Masculino|Femenino)$", ErrorMessage = "Genero invalido (Masculino o Femenino)")]
+        [RegularExpression("^(M|F)$", ErrorMessage = "Genero invalido (M o F)")]
         public string? Genero { get; set; }
 
         [Required(ErrorMessage = "El telefono es obligatorio")]

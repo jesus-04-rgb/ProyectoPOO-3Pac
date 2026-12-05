@@ -1,11 +1,11 @@
 info:
   name: Borrar
   type: http
-  seq: 5
+  seq: 7
 
 http:
-  method: PUT
-  url: ""
+  method: DELETE
+  url: "{{PATH_URL}}/solicitudes-sangre/C99CCA1B-2EFE-449D-B637-CC9F769120C7"
   auth: inherit
 
 settings:

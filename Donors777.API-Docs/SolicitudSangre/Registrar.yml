@@ -5,7 +5,18 @@ info:
 
 http:
   method: POST
-  url: ""
+  url: "{{PATH_URL}}/solicitudes-sangre/"
+  body:
+    type: json
+    data: |-
+      {
+        "firstName": "Marlon",
+        "lastName": "Lopez",
+        "bloodType": "A-",
+        "hospital": "Hospital Sula",
+        "contact": "11227788",
+        "city": "La Entrada Copan"
+      }
   auth: inherit
 
 settings:
