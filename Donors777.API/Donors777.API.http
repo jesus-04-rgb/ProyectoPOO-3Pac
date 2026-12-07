@@ -5,7 +5,7 @@
 @donadorId = 7406B6B5-F512-4413-87D7-CFDC3A2FDC7B
 @solicitudId = 904F3C40-05FD-4E58-AD69-2A3DDD2BDB9F
 
-### ===================== CENTROS DE DONACION =====================
+# ===================== CENTROS DE DONACION =====================
 
 ### Listar centros
 GET {{Donors777.API_HostAddress}}/api/centrosdonacion?searchTerm=&page=1&pageSize=10
@@ -44,7 +44,7 @@ Content-Type: application/json
 DELETE {{Donors777.API_HostAddress}}/api/centrosdonacion/{{centroId}}
 
 
-### ========================== DONADORES ==========================
+# ========================== DONADORES ==========================
 
 ### Listar donadores (searchTerm: nombre, apellido, DNI, tipo de sangre, GUID o una inicial)
 GET {{Donors777.API_HostAddress}}/api/donadores?searchTerm=&page=1&pageSize=10

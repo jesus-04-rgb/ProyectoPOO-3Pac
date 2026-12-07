@@ -12,7 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers(options =>
     {
-        // Mensajes en español cuando un valor de la ruta o del body no tiene el formato correcto (ej: un GUID mal escrito)
+        // Mensajes en español cuando un valor de la ruta o del body no tiene el formato correcto 
         options.ModelBindingMessageProvider.SetValueIsInvalidAccessor(valor => $"El valor '{valor}' no es válido");
         options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((valor, campo) => $"El valor '{valor}' no es válido para {campo}");
         options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(valor => $"El valor '{valor}' no puede estar vacío");
@@ -38,7 +38,7 @@ builder.Services.AddControllers(options =>
             });
         };
     });
-
+//respecto a los endpoints de la API, se configura la base de datos y los servicios necesarios
 builder.Services.AddDbContext<BloodDonationDbContext>(options =>
     options.UseSqlite(
         builder.Configuration.GetConnectionString("DefaultConnection")
