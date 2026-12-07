@@ -31,7 +31,7 @@ namespace Donors777.API.Controllers
                 Data = response.Data
             });
         }
-
+                // Obtener un centro de donación por su ID
         [HttpGet("{id}")]
         public async Task<ActionResult<ResponseDto<ResponseCentroDonacionDto>>> GetOne(string id)
         {
@@ -46,7 +46,7 @@ namespace Donors777.API.Controllers
                     Data = null
                 });
             }
-
+    
             var response = await _centroService.GetOneByIdAsync(centroId);
 
             return StatusCode(response.StatusCode, new ResponseDto<ResponseCentroDonacionDto>
